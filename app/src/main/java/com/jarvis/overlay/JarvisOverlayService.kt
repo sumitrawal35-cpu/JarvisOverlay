@@ -194,7 +194,7 @@ class JarvisOverlayService : Service() {
                     MotionEvent.ACTION_MOVE -> {
                         val dx = (event.rawX - initialTouchX).toInt()
                         val dy = (event.rawY - initialTouchY).toInt()
-                        if (kotlin.math.abs(dx) > 10 || kotlin.math.abs(dy) > 10) {
+                        if (kotlin.math.abs(dx) > 40 || kotlin.math.abs(dy) > 40) {
                             moved = true
                             params.x = initialX + dx
                             params.y = initialY - dy
