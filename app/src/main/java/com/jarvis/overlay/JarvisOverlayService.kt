@@ -91,6 +91,7 @@ class JarvisOverlayService : Service() {
                 override fun onError(error: Int) {
                     isListening = false
                     waveView.setListening(false)
+                    Toast.makeText(this@JarvisOverlayService, "Speech error: $error", Toast.LENGTH_SHORT).show()
                 }
 
                 override fun onResults(results: Bundle?) {
@@ -109,6 +110,7 @@ class JarvisOverlayService : Service() {
 
     private fun startListening() {
         mainHandler.post {
+            Toast.makeText(this, "Listening...", Toast.LENGTH_SHORT).show()
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
